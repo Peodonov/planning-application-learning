@@ -4,6 +4,6 @@
 **Skills:** Python, scikit-learn, SQLite
 
 ### Outline
-- Perform basic statistical analysis of the database and determine relevant features which can be used to predict outcomes (notebook 1)
-- Explore different ML algorithms and study quantifiers of model accuracy for different features (notebook 2)
+- Perform basic statistical analysis of the database and determine relevant features which can be used to predict outcomes (Housing_project_analysis)
+- Explore different ML algorithms and study quantifiers of model accuracy for different features (Housing_project_ML)
 - Connect final model to a Streamlit application allowing users to input a new application description and determine the probability of approval.
