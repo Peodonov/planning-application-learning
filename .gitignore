@@ -1,0 +1,21 @@
+# Raw data and databases
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
