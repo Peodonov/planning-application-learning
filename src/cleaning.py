@@ -8,7 +8,30 @@ import pandas as pd
 
 
 def clean_data(df):
-    ### Keep outcomes with appropriate permission and turn into a binary variable ###
+
+
+    ### Rename columns
+    column_names = ['obj_id', 'planning_authority', 'app_number', 'dev_description', 'dev_address',\
+                 'dev_postcode', 'itm_easting', 'itm_northing', 'app_status', 'app_type',\
+                    'decision', 'land_use_code','area_of_site', 'num_residential_units', 'one_off_house', 'floor_area',\
+                          'received_date', 'withdrawn_date', 'decision_date', 'decision_due_date', 'grant_date', 'expiry_date',\
+                                  'appeal_reference_number', 'appeal_status', 'appeal_decision', 'appeal_decision_date',\
+                                      'appeal_submitted_date', 'fi_request_date', 'fi_rec_date', 'link_app_details',\
+                                          'one_off_kpi', 'etl_date', 'site_id', 'shape_area', 'shape_length']
+
+    for i,entry in enumerate(column_names):
+        df.rename(columns = {df.columns[i]: entry}, inplace=True)
+
+
+    
+    ### Basic cleaning
+    df["app_type"] = df["app_type"].strip().upper() 
+    df = df[[df["app_type"] == "PERMISSION"]]
+    #%sql DELETE FROM PlanningApp WHERE app_type IS NULL OR app_type != 'PERMISSION';
+    df["decision"] = df["decision"].strip().upper()
+
+
+    ### Keep outcomes with appropriate permission and turn into a binary variable ###    
     approve = ['CONDITIONAL',
                 'CONDITIONAL PERMISSION',
                 'GRANT PERMISSION',
@@ -25,18 +48,13 @@ def clean_data(df):
                 'GRANT RETENTION PERMISSION']
     refuse = ['REFUSED', 'REFUSE PERMISSION', 'REFUSE PERMISSION FOR RETENTION','REFUSE APPROVAL']
 
+
     df= df[df["decision"].isin(approve + refuse)].copy()
     df["decision"] = df["decision"].apply(lambda x: 1 if x in approve else 0 if x in refuse else x)
 
 
-    # Construct target
-    #df["decision"] = df["decision"].isin(approve).astype(int)
-
-
     # Remove duplicate applications
-    df = df.drop_duplicates(
-        subset=["planning_authority", "app_number"]
-    )
+    df = df.drop_duplicates(subset=["planning_authority", "app_number"])
 
     #Convert date
     date_format = "%m/%d/%Y %I:%M:%S %p"
