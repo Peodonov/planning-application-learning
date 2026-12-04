@@ -1,33 +1,43 @@
-from src.load_data import load_data
-from src.clean_data import clean_data
-from src.preprocessing import chronological_split
-from src.train import train_model
-from src.evaluate import evaluate_model
+
+import sys
+import os
+from pathlib import Path
+
+#sys.path.insert(0, str(Path.cwd().parent))
+
+from load_data import load_data
+from cleaning import clean_data
+#from preprocessing import chronological_split
+from train_model import train_model
+#from evaluate import evaluate_model
 
 import joblib
 
 
 def main():
-
-    df = load_data("data/planning.db")
+    ### Load and clean data
+    df = load_data()
     df = clean_data(df)
 
-    train, test = chronological_split(df)
+    ### Training and Testing Split (80% temporally ordered)
+    features = ['dev_description', 'decision']
+    df = df[features].copy()
 
-    model = train_model(
-        train["dev_description"],
-        train["decision"]
-    )
+    print(df["dev_description"].dtype)
 
-    results = evaluate_model(
-        model,
-        test["dev_description"],
-        test["decision"]
-    )
 
-    print(results)
+    split_idx = int(0.8 * len(df))
+    df_train = df.iloc[:split_idx]
+    df_test = df.iloc[split_idx:]
 
-    joblib.dump(model, "models/planning_model.joblib")
+    model = train_model(df_train["dev_description"], df_train["decision"])
+    #results = evaluate_model(model, df_test["dev_description"], df_test["decision"])
+
+
+    path_to_models = os.path.dirname(os.getcwd())
+    print(path_to_models)
+    joblib.dump(model, path_to_models +"/planning_ML/models/planning_model.joblib")
+
 
 
 if __name__ == "__main__":

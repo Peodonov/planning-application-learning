@@ -9,6 +9,7 @@ import pandas as pd
 
 def clean_data(df):
 
+    df = df.copy()
 
     ### Rename columns
     column_names = ['obj_id', 'planning_authority', 'app_number', 'dev_description', 'dev_address',\
@@ -25,10 +26,11 @@ def clean_data(df):
 
     
     ### Basic cleaning
-    df["app_type"] = df["app_type"].strip().upper() 
-    df = df[[df["app_type"] == "PERMISSION"]]
-    #%sql DELETE FROM PlanningApp WHERE app_type IS NULL OR app_type != 'PERMISSION';
-    df["decision"] = df["decision"].strip().upper()
+    df["app_type"] = df["app_type"].str.strip().str.upper()
+    df = df[df["app_type"] == "PERMISSION"].copy()
+    df["decision"] = df["decision"].str.strip().str.upper()
+
+    #df["decision"] = df["decision"].str.strip().upper()
 
 
     ### Keep outcomes with appropriate permission and turn into a binary variable ###    
@@ -58,16 +60,15 @@ def clean_data(df):
 
     #Convert date
     date_format = "%m/%d/%Y %I:%M:%S %p"
-    df["received_date"] = pd.to_datetime(
-    df["received_date"], format=date_format, errors="coerce").dt.normalize()
+    df["received_date"] = pd.to_datetime(df["received_date"], format=date_format, errors="coerce").dt.normalize()
     df = df[df["received_date"].dt.year > 2000].copy()
-
-
-    df["decision_date"] = pd.to_datetime(
-    df["decision_date"], format=date_format, errors="coerce").dt.normalize()
+    df["decision_date"] = pd.to_datetime(df["decision_date"], format=date_format, errors="coerce").dt.normalize()
 
     df = df[(df["decision_date"] - df["received_date"]).dt.days > 0].copy()
 
+
+    ### sort by received date to ensure chronological order
+    df = df.sort_values("received_date", ascending=True).reset_index(drop=True)
 
 
     # df["received_date"] = pd.to_datetime(df["received_date"],unit="ms",errors="coerce")
