@@ -4,6 +4,8 @@
 **Skills:** Python, pandas, scikit-learn, Streamlit
 
 ### Outline
+- Studied planning applications (All planning permission applications: Commercial/residential developments, individual houses, domestic extensions, large-scale residential developments, etc).
+- We filtered for applications which recieved a recorded approval or refusal decision, neglecting withdrawn applications or applications for extensions of planning permission. 
 - Performed basic statistical analysis of the data and determine relevant features which can be used to predict outcomes (Housing_project_analysis.ipynb)
 - Used Term Frequency-Inverse Document Frequency (TF-IDF) to transform the development descriptions into ML readable information.
 - Performed logistic and linear regression to predict approval/refusal and decision time using development descriptions.
@@ -21,6 +23,9 @@ Launch the application using: python -m streamlit run main_app.py
 
 
 ### Future Work
+- Add requirements.txt/pyproject.toml with dependencies. Eventually a dependency lockfile managed by uv
+
+
 - Explore different ML algorithms and study quantifiers of model accuracy for different features (Housing_project_ML.ipynb)
 - Display which terms in the development description are influencing the decision outcome.
 - Include inforamtion about errors
