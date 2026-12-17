@@ -1,0 +1,28 @@
+
+[build-system]
+requires = ["uv_build >= 0.13, <0.14"]
+build-backend = "uv_build"
+
+
+[project]
+name = "planning-application-learning"
+version = "0.1.0"
+description = "Machine learning for Irish planning applications"
+readme = "README.md"
+requires-python = ">= 3.11"
+
+
+dependencies = [
+    "numpy", "pandas", "scikit-learn", "streamlit","joblib","requests"
+]
+
+[dependency-groups]
+dev = [
+    "matplotlib",
+    "seaborn",
+    "ipython-sql",
+    "jupyterlab",
+]
+
+[tool.uv.build-backend]
+module-name = "planning_ml"
