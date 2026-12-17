@@ -14,12 +14,14 @@
 
 ### To Run
 
+git clone https://github.com/Peodonov/planning-application-learning.git
+cd planning-application-learning
+uv sync --locked
+uv run streamlit run main_app.py
+
+
 main.py and main_reg.py produce models for classification and regression which are saved in models folder.
-
 main_app.py launches the application allowing the dev_description to be inputted. This text is then transformed by TF-IDF and the model is used to perform predictions.
-
-Launch the application using: python -m streamlit run main_app.py
-
 
 
 ### Future Work
