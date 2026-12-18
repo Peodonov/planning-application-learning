@@ -1,15 +1,7 @@
-
-import sys
-import os
-from pathlib import Path
-
-#sys.path.insert(0, str(Path.cwd().parent))
-
-from load_data import load_data
-from cleaning import clean_data
-#from preprocessing import chronological_split
-from train_model import train_model
-#from evaluate import evaluate_model
+from planning_ml.load_data import load_data
+from planning_ml.cleaning import clean_data
+from planning_ml.train_model import train_model
+from planning_ml.config import MODEL_DIR
 
 import joblib
 
@@ -31,12 +23,8 @@ def main():
     df_test = df.iloc[split_idx:]
 
     model = train_model(df_train["dev_description"], df_train["decision"])
-    #results = evaluate_model(model, df_test["dev_description"], df_test["decision"])
 
-
-    path_to_models = os.path.dirname(os.getcwd())
-    print(path_to_models)
-    joblib.dump(model, path_to_models +"/planning_ML/models/planning_model.joblib")
+    joblib.dump(model, MODEL_DIR / "planning_model.joblib")
 
 
 

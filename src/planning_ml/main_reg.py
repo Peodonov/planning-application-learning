@@ -1,15 +1,9 @@
 
-import sys
-import os
-from pathlib import Path
+from planning_ml.load_data import load_data
+from planning_ml.cleaning import clean_data
+from planning_ml.train_model import train_model_reg
+from planning_ml.config import MODEL_DIR
 
-#sys.path.insert(0, str(Path.cwd().parent))
-
-from load_data import load_data
-from cleaning import clean_data
-#from preprocessing import chronological_split
-from train_model import train_model_reg
-#from evaluate import evaluate_model
 
 import joblib
 import pandas as pd
@@ -31,10 +25,7 @@ def main():
     df_test = df.iloc[split_idx:]
 
     model = train_model_reg(df_train["dev_description"], df_train["wait_time"])
-
-    path_to_models = os.path.dirname(os.getcwd())
-    print(path_to_models)
-    joblib.dump(model, path_to_models +"/planning_ML/models/planning_model_reg.joblib")
+    joblib.dump(model, MODEL_DIR / "planning_model_reg.joblib")
 
 
 

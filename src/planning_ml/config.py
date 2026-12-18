@@ -1,8 +1,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-print("This is the root:", ROOT)
-DATA_PATH = ROOT / "data" / "planning_applications.csv"
+DATA_PATH = ROOT / "data" / "irish_planning_applications.csv"
 MODEL_DIR = ROOT / "models"
 
 

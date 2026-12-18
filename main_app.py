@@ -1,12 +1,9 @@
 
 import joblib
-from pathlib import Path
 import streamlit as st
 import pandas as pd
 import numpy as np
-
-root = Path.cwd()
-print(root)
+from planning_ml.config import MODEL_DIR
 
 
 st.title('Planning Permission Application: Approval Estimation and Decision-Time Analysis')
@@ -20,9 +17,8 @@ st.write('Rejected Application: "Dormer bungalow, septic tank and Bord na Mona P
 description = st.text_input("Enter the description of your planning application below:")
 
 
-root = Path().resolve().parents[0]
-model = joblib.load(root / "planning_ML" / "models" / "planning_model.joblib")
-model_reg = joblib.load(root / "planning_ML" / "models" / "planning_model_reg.joblib")
+model = joblib.load(MODEL_DIR / "planning_model.joblib")
+model_reg = joblib.load(MODEL_DIR / "planning_model_reg.joblib")
 
 
 result_classification = model.predict_proba([description])
