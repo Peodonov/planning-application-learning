@@ -18,7 +18,7 @@ git clone https://github.com/Peodonov/planning-application-learning.git
 cd planning-application-learning
 uv sync --locked
 ```
-### To install
+### To run
 ```bash
 uv run streamlit run main_app.py
 ```
