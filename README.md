@@ -12,12 +12,17 @@
 - Created a Streamlit app which enables a user to input a new development description and produces a prediction of the probability of approval and time for decision to be reached.
 
 
-### To Run
-
+### To install
+```bash
 git clone https://github.com/Peodonov/planning-application-learning.git
 cd planning-application-learning
 uv sync --locked
+```
+### To install
+```bash
 uv run streamlit run main_app.py
+```
+
 
 
 main.py and main_reg.py produce models for classification and regression which are saved in models folder.
